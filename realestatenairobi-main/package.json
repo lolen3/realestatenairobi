@@ -1,0 +1,27 @@
+{
+    "name": "nairobihomes",
+    "version": "1.0.0",
+    "description": "Premium real estate platform for Nairobi with multi-page UI, database integration, and Node.js backend.",
+    "main": "server/server.js",
+    "scripts": {
+      "start": "node server/server.js",
+      "dev": "nodemon server/server.js"
+    },
+    "keywords": [
+      "real estate",
+      "nairobi",
+      "express",
+      "mysql",
+      "tailwind",
+      "alpinejs"
+    ],
+    "author": "Stephen Muema",
+    "license": "MIT",
+    "dependencies": {
+      "express": "^4.18.2"
+    },
+    "devDependencies": {
+      "nodemon": "^3.0.1"
+    }
+  }
+  

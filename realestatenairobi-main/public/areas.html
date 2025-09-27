@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Areas - NairobiHomes Premium Real Estate</title>
+
+    <!-- External Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+
+        :root {
+            --primary-color: #0D9488;
+            --primary-dark: #0F766E;
+            --secondary-color: #F97316;
+            --accent-color: #8B5CF6;
+        }
+
+        .area-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+
+        .area-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .area-tag {
+            background: linear-gradient(135deg, var(--secondary-color), #ea580c);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .feature-badge {
+            background: rgba(13, 148, 136, 0.1);
+            color: var(--primary-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .rating-stars {
+            color: #fbbf24;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.4);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 50%, var(--accent-color) 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-xl fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="index.html" class="text-2xl font-bold bg-gradient-to-r from-teal-600 to-teal-800 bg-clip-text text-transparent">
+                            <i class="fas fa-home mr-2"></i>NairobiHomes
+                        </a>
+                    </div>
+                    <div class="hidden md:ml-8 md:flex md:space-x-8">
+                        <a href="index.html" class="text-gray-600 hover:text-teal-600 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="properties.html" class="text-gray-600 hover:text-teal-600 px-3 py-2 text-sm font-medium transition-colors">Properties</a>
+                        <a href="areas.html" class="text-teal-600 px-3 py-2 text-sm font-medium border-b-2 border-teal-600">Areas</a>
+                        <a href="about.html" class="text-gray-600 hover:text-teal-600 px-3 py-2 text-sm font-medium transition-colors">About</a>
+                        <a href="contact.html" class="text-gray-600 hover:text-teal-600 px-3 py-2 text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <a href="login.html" class="text-gray-700 hover:text-teal-600 px-3 py-2 transition-colors">Login</a>
+                    <a href="register.html" class="btn-primary text-white px-4 py-2 rounded-lg font-medium">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        <!-- Page Header -->
+        <div class="gradient-bg text-white py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Nairobi's Prime Residential Areas</h1>
+                <p class="text-xl opacity-90 max-w-3xl mx-auto">Explore the best neighborhoods in Kenya's capital city for your dream home</p>
+            </div>
+        </div>
+
+        <!-- Areas Grid -->
+        <div class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Karen -->
+                    <div class="area-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=400&h=250&fit=crop" alt="Karen Area" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 left-4">
+                                <div class="area-tag">Premium</div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold text-gray-900">Karen</h3>
+                                <div class="flex items-center">
+                                    <div class="rating-stars mr-2">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-sm text-gray-600">4.7</span>
+                                </div>
+                            </div>
+
+                            <p class="text-gray-600 mb-4">Prestigious residential area known for luxury homes with expansive gardens and proximity to Nairobi National Park.</p>
+
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-teal-600">45+</div>
+                                    <div class="text-sm text-gray-600">Properties</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-orange-600">KES 35M+</div>
+                                    <div class="text-sm text-gray-600">Avg Price</div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 mb-6">
+                                <div class="feature-badge"><i class="fas fa-shield-alt mr-2"></i>High Security</div>
+                                <div class="feature-badge"><i class="fas fa-school mr-2"></i>International Schools</div>
+                                <div class="feature-badge"><i class="fas fa-golf-ball mr-2"></i>Golf Courses</div>
+                                <div class="feature-badge"><i class="fas fa-hospital mr-2"></i>Private Healthcare</div>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <a href="area-details.html?area=karen" class="text-teal-600 hover:text-teal-800 font-medium">Learn More</a>
+                                <a href="properties.html?area=karen" class="btn-primary text-white px-6 py-2 rounded-lg font-medium">
+                                    View Properties
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Westlands -->
+                    <div class="area-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=250&fit=crop" alt="Westlands Area" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 left-4">
+                                <div class="area-tag">Business Hub</div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold text-gray-900">Westlands</h3>
+                                <div class="flex items-center">
+                                    <div class="rating-stars mr-2">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-sm text-gray-600">4.6</span>
+                                </div>
+                            </div>
+
+                            <p class="text-gray-600 mb-4">Vibrant commercial and residential hub with excellent connectivity to CBD and modern amenities.</p>
+
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-teal-600">38+</div>
+                                    <div class="text-sm text-gray-600">Properties</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-orange-600">KES 22M+</div>
+                                    <div class="text-sm text-gray-600">Avg Price</div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 mb-6">
+                                <div class="feature-badge"><i class="fas fa-building mr-2"></i>CBD Access</div>
+                                <div class="feature-badge"><i class="fas fa-shopping-cart mr-2"></i>Shopping Malls</div>
+                                <div class="feature-badge"><i class="fas fa-bus mr-2"></i>Public Transport</div>
+                                <div class="feature-badge"><i class="fas fa-utensils mr-2"></i>Restaurants</div>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <a href="area-details.html?area=westlands" class="text-teal-600 hover:text-teal-800 font-medium">Learn More</a>
+                                <a href="properties.html?area=westlands" class="btn-primary text-white px-6 py-2 rounded-lg font-medium">
+                                    View Properties
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kilimani -->
+                    <div class="area-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=250&fit=crop" alt="Kilimani Area" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 left-4">
+                                <div class="area-tag">Trendy</div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold text-gray-900">Kilimani</h3>
+                                <div class="flex items-center">
+                                    <div class="rating-stars mr-2">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="text-sm text-gray-600">4.4</span>
+                                </div>
+                            </div>
+
+                            <p class="text-gray-600 mb-4">Trendy neighborhood popular with young professionals, featuring tree-lined streets and excellent dining.</p>
+
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-teal-600">42+</div>
+                                    <div class="text-sm text-gray-600">Properties</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-orange-600">KES 18M+</div>
+                                    <div class="text-sm text-gray-600">Avg Price</div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 mb-6">
+                                <div class="feature-badge"><i class="fas fa-users mr-2"></i>Young Professionals</div>
+                                <div class="feature-badge"><i class="fas fa-tree mr-2"></i>Tree-lined Streets</div>
+                                <div class="feature-badge"><i class="fas fa-glass-martini mr-2"></i>Nightlife</div>
+                                <div class="feature-badge"><i class="fas fa-car mr-2"></i>Easy Parking</div>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <a href="area-details.html?area=kilimani" class="text-teal-600 hover:text-teal-800 font-medium">Learn More</a>
+                                <a href="properties.html?area=kilimani" class="btn-primary text-white px-6 py-2 rounded-lg font-medium">
+                                    View Properties
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lavington -->
+                    <div class="area-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Lavington Area" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 left-4">
+                                <div class="area-tag">Elite</div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold text-gray-900">Lavington</h3>
+                                <div class="flex items-center">
+                                    <div class="rating-stars mr-2">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-sm text-gray-600">4.6</span>
+                                </div>
+                            </div>
+
+                            <p class="text-gray-600 mb-4">Upscale residential area with elegant homes, mature trees, and quiet suburban atmosphere.</p>
+
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-teal-600">32+</div>
+                                    <div class="text-sm text-gray-600">Properties</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-orange-600">KES 28M+</div>
+                                    <div class="text-sm text-gray-600">Avg Price</div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 mb-6">
+                                <div class="feature-badge"><i class="fas fa-globe mr-2"></i>Expatriate Community</div>
+                                <div class="feature-badge"><i class="fas fa-leaf mr-2"></i>Mature Gardens</div>
+                                <div class="feature-badge"><i class="fas fa-graduation-cap mr-2"></i>International Schools</div>
+                                <div class="feature-badge"><i class="fas fa-plus mr-2"></i>Premium Healthcare</div>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <a href="area-details.html?area=lavington" class="text-teal-600 hover:text-teal-800 font-medium">Learn More</a>
+                                <a href="properties.html?area=lavington" class="btn-primary text-white px-6 py-2 rounded-lg font-medium">
+                                    View Properties
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Runda -->
+                    <div class="area-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&h=250&fit=crop" alt="Runda Area" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 left-4">
+                                <div class="area-tag">Exclusive</div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold text-gray-900">Runda</h3>
+                                <div class="flex items-center">
+                                    <div class="rating-stars mr-2">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="text-sm text-gray-600">4.5</span>
+                                </div>
+                            </div>
+
+                            <p class="text-gray-600 mb-4">Exclusive gated community and diplomatic enclave offering maximum security and luxury living.</p>
+
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-teal-600">28+</div>
+                                    <div class="text-sm text-gray-600">Properties</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-orange-600">KES 45M+</div>
+                                    <div class="text-sm text-gray-600">Avg Price</div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 mb-6">
+                                <div class="feature-badge"><i class="fas fa-lock mr-2"></i>Gated Community</div>
+                                <div class="feature-badge"><i class="fas fa-flag mr-2"></i>Diplomatic Area</div>
+                                <div class="feature-badge"><i class="fas fa-crown mr-2"></i>Ultra Luxury</div>
+                                <div class="feature-badge"><i class="fas fa-shield-alt mr-2"></i>Maximum Security</div>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <a href="area-details.html?area=runda" class="text-teal-600 hover:text-teal-800 font-medium">Learn More</a>
+                                <a href="properties.html?area=runda" class="btn-primary text-white px-6 py-2 rounded-lg font-medium">
+                                    View Properties
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Muthaiga -->
+                    <div class="area-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=400&h=250&fit=crop" alt="Muthaiga Area" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 left-4">
+                                <div class="area-tag">Historic</div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold text-gray-900">Muthaiga</h3>
+                                <div class="flex items-center">
+                                    <div class="rating-stars mr-2">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="text-sm text-gray-600">4.5</span>
+                                </div>
+                            </div>
+
+                            <p class="text-gray-600 mb-4">Historic upscale neighborhood with colonial charm, home to the prestigious Muthaiga Country Club.</p>
+
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-teal-600">25+</div>
+                                    <div class="text-sm text-gray-600">Properties</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-orange-600">KES 38M+</div>
+                                    <div class="text-sm text-gray-600">Avg Price</div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 mb-6">
+                                <div class="feature-badge"><i class="fas fa-landmark mr-2"></i>Historic Area</div>
+                                <div class="feature-badge"><i class="fas fa-golf-ball mr-2"></i>Golf Club</div>
+                                <div class="feature-badge"><i class="fas fa-leaf mr-2"></i>Mature Gardens</div>
+                                <div class="feature-badge"><i class="fas fa-crown mr-2"></i>Exclusive Community</div>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <a href="area-details.html?area=muthaiga" class="text-teal-600 hover:text-teal-800 font-medium">Learn More</a>
+                                <a href="properties.html?area=muthaiga" class="btn-primary text-white px-6 py-2 rounded-lg font-medium">
+                                    View Properties
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Area Comparison Section -->
+        <div class="py-16 bg-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Area Comparison</h2>
+                    <p class="text-xl text-gray-600">Compare key metrics across Nairobi's prime residential areas</p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-bold text-gray-900">Area</th>
+                                    <th class="px-6 py-4 text-center text-sm font-bold text-gray-900">Avg Price</th>
+                                    <th class="px-6 py-4 text-center text-sm font-bold text-gray-900">Properties</th>
+                                    <th class="px-6 py-4 text-center text-sm font-bold text-gray-900">Safety</th>
+                                    <th class="px-6 py-4 text-center text-sm font-bold text-gray-900">Amenities</th>
+                                    <th class="px-6 py-4 text-center text-sm font-bold text-gray-900">Transport</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Karen</td>
+                                    <td class="px-6 py-4 text-center text-sm text-gray-900">KES 35M+</td>
+                                    <td class="px-6 py-4 text-center text-sm text-gray-900">45+</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <div class="flex justify-center">
+                                            <div class="rating-stars text-xs">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <div class="flex justify-center">
+                                            <div class="rating-stars text-xs">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <div class="flex justify-center">
+                                            <div class="rating-stars text-xs">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Westlands</td>
+                                    <td class="px-6 py-4 text-center text-sm text-gray-900">KES 22M+</td>
+                                    <td class="px-6 py-4 text-center text-sm text-gray-900">38+</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <div class="flex justify-center">
+                                            <div class="rating-stars text-xs">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <div class="flex justify-center">
+                                            <div class="rating-stars text-xs">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <div class="flex justify-center">
+                                            <div class="rating-stars text-xs">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Kilimani</td>
+                                    <td class="px-6 py-4 text-center text-sm text-gray-900">KES 18M+</td>
+                                    <td class="px-6 py-4 text-center text-sm text-gray-900">42+</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <div class="flex justify-center">
+                                            <div class="rating-stars text-xs">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <div class="flex justify-center">
+                                            <div class="rating-stars text-xs">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <div class="flex justify-center">
+                                            <div class="rating-stars text-xs">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">NairobiHomes</h3>
+                    <p class="text-gray-400 mb-4">Your trusted partner in finding premium properties in Nairobi.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="properties.html" class="text-gray-400 hover:text-white">Properties</a></li>
+                        <li><a href="areas.html" class="text-gray-400 hover:text-white">Areas</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Property Sales</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Property Rentals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Property Valuation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Property Management</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Nairobi, Kenya</li>
+                        <li><i class="fas fa-phone mr-2"></i>+254 700 000 000</li>
+                        <li><i class="fas fa-envelope mr-2"></i><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fd94939b92bd939c948f929f94959290988ed39e9290">[email&#160;protected]</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 NairobiHomes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>

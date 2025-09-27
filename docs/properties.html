@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties - NairobiHomes Premium Real Estate</title>
+
+    <!-- External Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+
+        :root {
+            --primary-color: #0D9488;
+            --primary-dark: #0F766E;
+            --secondary-color: #F97316;
+            --accent-color: #8B5CF6;
+        }
+
+        .property-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+
+        .property-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .filter-section {
+            background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .feature-badge {
+            background: rgba(13, 148, 136, 0.1);
+            color: var(--primary-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.4);
+        }
+
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-xl fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="index.html" class="text-2xl font-bold bg-gradient-to-r from-teal-600 to-teal-800 bg-clip-text text-transparent">
+                            <i class="fas fa-home mr-2"></i>NairobiHomes
+                        </a>
+                    </div>
+                    <div class="hidden md:ml-8 md:flex md:space-x-8">
+                        <a href="index.html" class="text-gray-600 hover:text-teal-600 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="properties.html" class="text-teal-600 px-3 py-2 text-sm font-medium border-b-2 border-teal-600">Properties</a>
+                        <a href="areas.html" class="text-gray-600 hover:text-teal-600 px-3 py-2 text-sm font-medium transition-colors">Areas</a>
+                        <a href="about.html" class="text-gray-600 hover:text-teal-600 px-3 py-2 text-sm font-medium transition-colors">About</a>
+                        <a href="contact.html" class="text-gray-600 hover:text-teal-600 px-3 py-2 text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <a href="login.html" class="text-gray-700 hover:text-teal-600 px-3 py-2 transition-colors">Login</a>
+                    <a href="register.html" class="btn-primary text-white px-4 py-2 rounded-lg font-medium">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        <!-- Page Header -->
+        <div class="bg-gradient-to-r from-teal-600 to-teal-800 text-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Premium Nairobi Properties</h1>
+                <p class="text-xl opacity-90">Discover your dream home in Kenya's capital</p>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Find Your Perfect Property</h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-3">Area</label>
+                            <select class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-teal-500 form-input">
+                                <option>All Areas</option>
+                                <option>Karen</option>
+                                <option>Westlands</option>
+                                <option>Kilimani</option>
+                                <option>Lavington</option>
+                                <option>Kileleshwa</option>
+                                <option>Runda</option>
+                                <option>Muthaiga</option>
+                                <option>Spring Valley</option>
+                                <option>Gigiri</option>
+                                <option>Riverside</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-3">Property Type</label>
+                            <select class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-teal-500 form-input">
+                                <option>All Types</option>
+                                <option>House</option>
+                                <option>Apartment</option>
+                                <option>Villa</option>
+                                <option>Townhouse</option>
+                                <option>Penthouse</option>
+                                <option>Bungalow</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-3">Price Range</label>
+                            <select class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-teal-500 form-input">
+                                <option>Any Price</option>
+                                <option>Under KES 10M</option>
+                                <option>KES 10M - 25M</option>
+                                <option>KES 25M - 50M</option>
+                                <option>KES 50M - 100M</option>
+                                <option>Above KES 100M</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-3">Bedrooms</label>
+                            <select class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-teal-500 form-input">
+                                <option>Any</option>
+                                <option>1+</option>
+                                <option>2+</option>
+                                <option>3+</option>
+                                <option>4+</option>
+                                <option>5+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-center">
+                        <button class="btn-primary text-white px-12 py-4 rounded-xl font-bold text-lg">
+                            <i class="fas fa-search mr-2"></i>Search Properties
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Properties Grid -->
+        <div class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center mb-12">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900">Available Properties</h2>
+                        <p class="text-gray-600 mt-2">Showing 24 of 156 properties</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">Sort by:</span>
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <option>Newest First</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Size: Large to Small</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Property Card 1 -->
+                    <div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&h=300&fit=crop" alt="Luxury Villa in Karen" class="w-full h-64 object-cover">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">For Sale</span>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <button class="bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-2 transition-all">
+                                    <i class="fas fa-heart text-gray-600 hover:text-red-500"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Luxury 5BR Villa in Karen</h3>
+                                    <p class="text-gray-600 flex items-center">
+                                        <i class="fas fa-map-marker-alt mr-2"></i>Langata Road, Karen
+                                    </p>
+                                </div>
+                                <div class="price-tag">KES 45M</div>
+                            </div>
+
+                            <div class="flex items-center space-x-4 mb-4 text-gray-600">
+                                <span class="flex items-center">
+                                    <i class="fas fa-bed mr-1"></i>5 Beds
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-bath mr-1"></i>4 Baths
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-ruler-combined mr-1"></i>450 m²
+                                </span>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="feature-badge">Swimming Pool</span>
+                                <span class="feature-badge">Garden</span>
+                                <span class="feature-badge">24/7 Security</span>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <a href="property-details.html?id=1" class="text-teal-600 hover:text-teal-800 font-medium">View Details</a>
+                                <button class="btn-primary text-white px-6 py-2 rounded-lg font-medium">
+                                    <i class="fas fa-phone mr-2"></i>Contact
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Card 2 -->
+                    <div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=300&fit=crop" alt="Modern Apartment in Westlands" class="w-full h-64 object-cover">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">For Sale</span>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <button class="bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-2 transition-all">
+                                    <i class="fas fa-heart text-gray-600 hover:text-red-500"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Modern 3BR Apartment</h3>
+                                    <p class="text-gray-600 flex items-center">
+                                        <i class="fas fa-map-marker-alt mr-2"></i>Ring Road, Westlands
+                                    </p>
+                                </div>
+                                <div class="price-tag">KES 18.5M</div>
+                            </div>
+
+                            <div class="flex items-center space-x-4 mb-4 text-gray-600">
+                                <span class="flex items-center">
+                                    <i class="fas fa-bed mr-1"></i>3 Beds
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-bath mr-1"></i>2 Baths
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-ruler-combined mr-1"></i>160 m²
+                                </span>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="feature-badge">City Views</span>
+                                <span class="feature-badge">Gym</span>
+                                <span class="feature-badge">Parking</span>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <a href="property-details.html?id=2" class="text-teal-600 hover:text-teal-800 font-medium">View Details</a>
+                                <button class="btn-primary text-white px-6 py-2 rounded-lg font-medium">
+                                    <i class="fas fa-phone mr-2"></i>Contact
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Card 3 -->
+                    <div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=400&h=300&fit=crop" alt="Family House in Kilimani" class="w-full h-64 object-cover">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">For Sale</span>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <button class="bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-2 transition-all">
+                                    <i class="fas fa-heart text-gray-600 hover:text-red-500"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Spacious 4BR House</h3>
+                                    <p class="text-gray-600 flex items-center">
+                                        <i class="fas fa-map-marker-alt mr-2"></i>Kilimani
+                                    </p>
+                                </div>
+                                <div class="price-tag">KES 22M</div>
+                            </div>
+
+                            <div class="flex items-center space-x-4 mb-4 text-gray-600">
+                                <span class="flex items-center">
+                                    <i class="fas fa-bed mr-1"></i>4 Beds
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-bath mr-1"></i>3 Baths
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-ruler-combined mr-1"></i>280 m²
+                                </span>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="feature-badge">Garden</span>
+                                <span class="feature-badge">Parking</span>
+                                <span class="feature-badge">Security</span>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <a href="property-details.html?id=3" class="text-teal-600 hover:text-teal-800 font-medium">View Details</a>
+                                <button class="btn-primary text-white px-6 py-2 rounded-lg font-medium">
+                                    <i class="fas fa-phone mr-2"></i>Contact
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center mt-16">
+                    <nav class="flex space-x-2">
+                        <button class="px-6 py-3 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 font-medium">
+                            <i class="fas fa-chevron-left mr-2"></i>Previous
+                        </button>
+                        <button class="px-4 py-3 bg-teal-600 text-white rounded-xl font-medium">1</button>
+                        <button class="px-4 py-3 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 font-medium">2</button>
+                        <button class="px-4 py-3 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 font-medium">3</button>
+                        <button class="px-6 py-3 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 font-medium">
+                            Next<i class="fas fa-chevron-right ml-2"></i>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">NairobiHomes</h3>
+                    <p class="text-gray-400 mb-4">Your trusted partner in finding premium properties in Nairobi.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="properties.html" class="text-gray-400 hover:text-white">Properties</a></li>
+                        <li><a href="areas.html" class="text-gray-400 hover:text-white">Areas</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Property Sales</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Property Rentals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Property Valuation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Property Management</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Nairobi, Kenya</li>
+                        <li><i class="fas fa-phone mr-2"></i>+254 700 000 000</li>
+                        <li><i class="fas fa-envelope mr-2"></i><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="543d3a323b143a353d263b363d3c3b3931277a373b39">[email&#160;protected]</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 NairobiHomes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>

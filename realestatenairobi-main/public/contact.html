@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - NairobiHomes</title>
+    
+    <!-- External Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #0D9488;
+            --primary-dark: #0F766E;
+            --secondary-color: #F97316;
+            --accent-color: #8B5CF6;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-900: #111827;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 50%, var(--accent-color) 100%);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(13, 148, 136, 0.9), rgba(15, 118, 110, 0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23f0fdfa" width="1200" height="400"/><circle fill="%23ccfbf1" cx="300" cy="100" r="60"/><circle fill="%235eead4" cx="800" cy="150" r="80"/><circle fill="%232dd4bf" cx="1000" cy="80" r="50"/><rect fill="%23ffffff" x="150" y="250" width="150" height="100" rx="8"/><rect fill="%23ffffff" x="450" y="220" width="180" height="130" rx="8"/><rect fill="%23ffffff" x="750" y="240" width="140" height="110" rx="8"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .contact-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid #E5E7EB;
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.4);
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.2);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .office-hours {
+            background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+        }
+        
+        .contact-info-card {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .map-container {
+            height: 400px;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-xl fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-teal-600 to-teal-800 bg-clip-text text-transparent">
+                            <i class="fas fa-home mr-2"></i>NairobiHomes
+                        </h1>
+                    </div>
+                    <div class="hidden md:ml-8 md:flex md:space-x-8">
+                        <a href="../nairobiHomes_premium_platform.html" class="text-gray-600 hover:text-teal-600 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="../properties.html" class="text-gray-600 hover:text-teal-600 px-3 py-2 text-sm font-medium transition-colors">Properties</a>
+                        <a href="../areas.html" class="text-gray-600 hover:text-teal-600 px-3 py-2 text-sm font-medium transition-colors">Areas</a>
+                        <a href="../about.html" class="text-gray-600 hover:text-teal-600 px-3 py-2 text-sm font-medium transition-colors">About</a>
+                        <a href="#" class="text-teal-600 hover:text-teal-800 px-3 py-2 text-sm font-medium transition-colors font-semibold">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-700 hover:text-teal-600 px-3 py-2 transition-colors">Login</button>
+                    <button class="btn-primary text-white px-4 py-2 rounded-lg font-medium">Sign Up</button>
+                    
+                    <button class="md:hidden text-gray-700">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="slide-up">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">Get In Touch</h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">Ready to find your dream home? We're here to help every step of the way</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information Cards -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="contact-card contact-info-card p-8 rounded-2xl text-center shadow-lg fade-in">
+                    <div class="w-16 h-16 bg-teal-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-map-marker-alt text-2xl text-teal-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Main Office</h3>
+                    <p class="text-gray-600 mb-2">Westlands Square, 2nd Floor</p>
+                    <p class="text-gray-600 mb-2">Ring Road, Westlands</p>
+                    <p class="text-gray-600">Nairobi, Kenya</p>
+                </div>
+                
+                <div class="contact-card contact-info-card p-8 rounded-2xl text-center shadow-lg fade-in" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-phone text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Phone</h3>
+                    <p class="text-gray-600 mb-2">Main: +254 700 123 456</p>
+                    <p class="text-gray-600 mb-2">Sales: +254 700 789 012</p>
+                    <p class="text-gray-600">WhatsApp: +254 700 345 678</p>
+                </div>
+                
+                <div class="contact-card contact-info-card p-8 rounded-2xl text-center shadow-lg fade-in" style="animation-delay: 0.4s;">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-envelope text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Email</h3>
+                    <p class="text-gray-600 mb-2">info@nairobiHomes.co.ke</p>
+                    <p class="text-gray-600 mb-2">sales@nairobiHomes.co.ke</p>
+                    <p class="text-gray-600">support@nairobiHomes.co.ke</p>
+                </div>
+                
+                <div class="contact-card contact-info-card p-8 rounded-2xl text-center shadow-lg fade-in" style="animation-delay: 0.6s;">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-clock text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Business Hours</h3>
+                    <p class="text-gray-600 mb-2">Mon - Fri: 8:00 AM - 6:00 PM</p>
+                    <p class="text-gray-600 mb-2">Saturday: 9:00 AM - 4:00 PM</p>
+                    <p class="text-gray-600">Sunday: 10:00 AM - 2:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map Section -->
+    <section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Contact Form -->
+                <div class="fade-in">
+                    <div class="bg-white p-8 rounded-2xl shadow-xl">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-8">Send us a Message</h2>
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="firstName" class="block text-sm font-bold text-gray-700 mb-2">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none form-input">
+                                </div>
+                                <div>
+                                    <label for="lastName" class="block text-sm font-bold text-gray-700 mb-2">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none form-input">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="email" class="block text-sm font-bold text-gray-700 mb-2">Email Address *</label>
+                                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none form-input">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-bold text-gray-700 mb-2">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none form-input">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-sm font-bold text-gray-700 mb-2">Subject *</label>
+                                <select id="subject" name="subject" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none form-input">
+                                    <option value="">Choose a subject</option>
+                                    <option value="buying">I want to buy a house</option>
+                                    <option value="selling">I want to sell my house</option>
+                                    <option value="renting">I want to rent a house</option>
+                                    <option value="valuation">Property valuation inquiry</option>
+                                    <option value="investment">Investment opportunities</option>
+                                    <option value="general">General inquiry</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="area" class="block text-sm font-bold text-gray-700 mb-2">Area of Interest</label>
+                                <select id="area" name="area" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none form-input">
+                                    <option value="">Select an area</option>
+                                    <option value="karen">Karen</option>
+                                    <option value="westlands">Westlands</option>
+                                    <option value="kilimani">Kilimani</option>
+                                    <option value="lavington">Lavington</option>
+                                    <option value="kileleshwa">Kileleshwa</option>
+                                    <option value="runda">Runda</option>
+                                    <option value="muthaiga">Muthaiga</option>
+                                    <option value="spring-valley">Spring Valley</option>
+                                    <option value="gigiri">Gigiri</option>
+                                    <option value="riverside">Riverside</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="budget" class="block text-sm font-bold text-gray-700 mb-2">Budget Range</label>
+                                <select id="budget" name="budget" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none form-input">
+                                    <option value="">Select budget range</option>
+                                    <option value="under-10m">Under KES 10M</option>
+                                    <option value="10m-25m">KES 10M - 25M</option>
+                                    <option value="25m-50m">KES 25M - 50M</option>
+                                    <option value="50m-100m">KES 50M - 100M</option>
+                                    <option value="above-100m">Above KES 100M</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-sm font-bold text-gray-700 mb-2">Message *</label>
+                                <textarea id="message" name="message" rows="6" required placeholder="Tell us more about what you're looking for..." class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none form-input"></textarea>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <input type="checkbox" id="newsletter" name="newsletter" class="w-4 h-4 text-teal-600 rounded border-gray-300 focus:ring-teal-500">
+                                <label for="newsletter" class="ml-2 text-sm text-gray-600">Subscribe to our newsletter for market updates and new listings</label>
+                            </div>
+                            
+                            <button type="submit" class="w-full btn-primary text-white py-4 px-8 rounded-xl font-bold text-lg">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Map & Additional Info -->
+                <div class="space-y-8 fade-in" style="animation-delay: 0.3s;">
+                    <!-- Map -->
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.282518901576!2d36.8065!3d-1.2634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1a6bf7445dc1%3A0x940b062a5f8169db!2sWestlands%2C%20Nairobi!5e0!3m2!1sen!2ske!4v1620000000000!5m2!1sen!2ske"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    
+                    <!-- Office Hours -->
+                    <div class="office-hours p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Office Hours</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center py-2 border-b border-teal-100">
+                                <span class="font-medium text-gray-700">Monday - Friday</span>
+                                <span class="text-teal-600 font-semibold">8:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-teal-100">
+                                <span class="font-medium text-gray-700">Saturday</span>
+                                <span class="text-teal-600 font-semibold">9:00 AM - 4:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-teal-100">
+                                <span class="font-medium text-gray-700">Sunday</span>
+                                <span class="text-teal-600 font-semibold">10:00 AM - 2:00 PM</span>
+                            </div>
+                            <div class="mt-6 p-4 bg-teal-50 rounded-xl">
+                                <p class="text-sm text-teal-800">
+                                    <i class="fas fa-info-circle mr-2"></i>
+                                    Emergency property viewings available 24/7 by appointment
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Follow Us</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="social-icon w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white hover:bg-blue-700">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-icon w-12 h-12 bg-blue-400 rounded-xl flex items-center justify-center text-white hover:bg-blue-500">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-icon w-12 h-12 bg-pink-600 rounded-xl flex items-center justify-center text-white hover:bg-pink-700">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-icon w-12 h-12 bg-blue-700 rounded-xl flex items-center justify-center text-white hover:bg-blue-800">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center text-white hover:bg-green-700">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <a href="#" class="social-icon w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center text-white hover:bg-red-700">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                        <p class="mt-4 text-gray-600 text-sm">Stay updated with the latest properties and market insights</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-600">Quick answers to common questions about our services</p>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-gray-50 p-6 rounded-2xl">
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">How do I schedule a property viewing?</h3>
+                    <p class="text-gray-600">You can schedule a viewing by calling us, filling out our contact form, or clicking the "Schedule Viewing" button on any property listing. We offer flexible viewing times including evenings and weekends.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-2xl">
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">What areas do you specialize in?</h3>
+                    <p class="text-gray-600">We specialize in premium residential areas in Nairobi including Karen, Westlands, Kilimani, Lavington, Runda, Muthaiga, Kileleshwa, Spring Valley, Gigiri, and Riverside.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-2xl">
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">Do you offer property management services?</h3>
+                    <p class="text-gray-600">Yes, we provide comprehensive property management services including tenant screening, rent collection, maintenance coordination, and property inspections.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-2xl">
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">What financing options are available?</h3>
+                    <p class="text-gray-600">We work with major Kenyan banks and financial institutions to help you secure competitive mortgage rates. We can connect you with our preferred lending partners for pre-approval.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">
+                        <i class="fas fa-home mr-2"></i>NairobiHomes
+                    </h3>
+                    <p class="text-gray-200 mb-6">Your trusted partner in finding the perfect home in Nairobi's premium neighborhoods.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-200 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-200 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-200 hover:text-white transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-200 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="../nairobiHomes_premium_platform.html" class="text-gray-200 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="../properties.html" class="text-gray-200 hover:text-white transition-colors">Properties</a></li>
+                        <li><a href="../areas.html" class="text-gray-200 hover:text-white transition-colors">Areas</a></li>
+                        <li><a href="../about.html" class="text-gray-200 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="text-gray-200 hover:text-white transition-colors">Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Property Types</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-200 hover:text-white transition-colors">Luxury Villas</a></li>
+                        <li><a href="#" class="text-gray-200 hover:text-white transition-colors">Modern Houses</a></li>
+                        <li><a href="#" class="text-gray-200 hover:text-white transition-colors">Townhouses</a></li>
+                        <li><a href="#" class="text-gray-200 hover:text-white transition-colors">Apartments</a></li>
+                        <li><a href="#" class="text-gray-200 hover:text-white transition-colors">Penthouses</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Contact Info</h4>
+                    <div class="space-y-3">
+                        <p class="text-gray-200">
+                            <i class="fas fa-map-marker-alt mr-3"></i>
+                            Westlands Square, Nairobi
+                        </p>
+                        <p class="text-gray-200">
+                            <i class="fas fa-phone mr-3"></i>
+                            +254 700 123 456
+                        </p>
+                        <p class="text-gray-200">
+                            <i class="fas fa-envelope mr-3"></i>
+                            info@nairobiHomes.co.ke
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white border-opacity-20 pt-8 text-center">
+                <p class="text-gray-200">&copy; 2024 NairobiHomes. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handling
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            alert('Thank you for your message! We will get back to you within 24 hours.');
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all elements that should animate
+        document.querySelectorAll('.contact-card, .fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Form validation
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.hasAttribute('required') && !this.value) {
+                    this.style.borderColor = '#EF4444';
+                } else {
+                    this.style.borderColor = '#E5E7EB';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

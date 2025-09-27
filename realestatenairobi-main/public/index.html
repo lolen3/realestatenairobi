@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NairobiHomes - Premium Real Estate Platform</title>
+    
+    <!-- External Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #0D9488;
+            --primary-dark: #0F766E;
+            --secondary-color: #F97316;
+            --accent-color: #8B5CF6;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-900: #111827;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 50%, var(--accent-color) 100%);
+        }
+        
+        .property-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(13, 148, 136, 0.8), rgba(15, 118, 110, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f0fdfa" width="1200" height="600"/><circle fill="%23ccfbf1" cx="200" cy="150" r="80"/><circle fill="%235eead4" cx="600" cy="300" r="120"/><circle fill="%232dd4bf" cx="1000" cy="200" r="90"/><rect fill="%23ffffff" x="100" y="400" width="200" height="150" rx="10"/><rect fill="%23ffffff" x="400" y="350" width="250" height="200" rx="10"/><rect fill="%23ffffff" x="800" y="380" width="180" height="120" rx="10"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .price-tag {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        
+        .feature-badge {
+            background: rgba(13, 148, 136, 0.1);
+            color: var(--primary-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .area-tag {
+            background: linear-gradient(135deg, var(--secondary-color), #ea580c);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            transition: all 0.3s ease;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary-color), #ea580c);
+            transition: all 0.3s ease;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.4);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid #e5e7eb;
+            background: white;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            width: 100%;
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+            outline: none;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .chart-container {
+            height: 400px;
+        }
+        
+        .page-section {
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        .nav-link.active {
+            color: var(--primary-color) !important;
+            font-weight: 600;
+        }
+        
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            .page-section {
+                page-break-inside: avoid;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50" x-data="nairobiHomesApp()">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-xl sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-teal-600 to-teal-800 bg-clip-text text-transparent">
+                            <i class="fas fa-home mr-2"></i>NairobiHomes
+                        </h1>
+                    </div>
+                    <div class="hidden md:ml-8 md:flex md:space-x-8">
+                        <a href="#home" @click="currentPage = 'home'" :class="currentPage === 'home' ? 'nav-link active text-teal-600' : 'nav-link text-gray-600 hover:text-teal-600'" class="px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="#properties" @click="currentPage = 'properties'" :class="currentPage === 'properties' ? 'nav-link active text-teal-600' : 'nav-link text-gray-600 hover:text-teal-600'" class="px-3 py-2 text-sm font-medium transition-colors">Houses</a>
+                        <a href="#areas" @click="currentPage = 'areas'" :class="currentPage === 'areas' ? 'nav-link active text-teal-600' : 'nav-link text-gray-600 hover:text-teal-600'" class="px-3 py-2 text-sm font-medium transition-colors">Areas</a>
+                        <a href="#about" @click="currentPage = 'about'" :class="currentPage === 'about' ? 'nav-link active text-teal-600' : 'nav-link text-gray-600 hover:text-teal-600'" class="px-3 py-2 text-sm font-medium transition-colors">About</a>
+                        <a href="#contact" @click="currentPage = 'contact'" :class="currentPage === 'contact' ? 'nav-link active text-teal-600' : 'nav-link text-gray-600 hover:text-teal-600'" class="px-3 py-2 text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div x-show="user.isLoggedIn" class="hidden">
+                        <div class="flex items-center space-x-4">
+                            <button @click="currentPage = 'dashboard'" class="text-gray-700 hover:text-teal-600 transition-colors">
+                                <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                            </button>
+                            <button @click="logout()" class="text-red-600 hover:text-red-800 transition-colors">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div x-show="!user.isLoggedIn" class="flex space-x-2">
+                        <button @click="showModal('login')" class="text-gray-700 hover:text-teal-600 px-3 py-2 transition-colors">Login</button>
+                        <button @click="showModal('register')" class="btn-primary">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section x-show="currentPage === 'home'" class="page-section">
+            <!-- Hero Section -->
+            <div class="hero-section text-white py-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <div class="slide-up">
+                        <h1 class="text-5xl md:text-7xl font-bold mb-6">Find Your Dream Home in <span class="text-yellow-300">Nairobi</span></h1>
+                        <p class="text-xl md:text-2xl mb-8 opacity-90">Discover premium houses across Nairobi's finest neighborhoods</p>
+                    </div>
+                    
+                    <!-- Enhanced Search Bar -->
+                    <div class="max-w-5xl mx-auto glass-effect rounded-2xl shadow-2xl p-6 fade-in">
+                        <div class="flex flex-col lg:flex-row gap-4">
+                            <div class="flex-1">
+                                <div class="relative">
+                                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                    <input type="text" x-model="searchQuery" placeholder="Search by area, price range, or features..." class="w-full pl-12 pr-4 py-4 text-gray-900 border-none rounded-xl focus:outline-none focus:ring-4 focus:ring-teal-300 form-input text-lg">
+                                </div>
+                            </div>
+                            <select x-model="filters.area" class="px-4 py-4 text-gray-900 border-none rounded-xl focus:outline-none focus:ring-4 focus:ring-teal-300 form-input">
+                                <option value="">All Areas</option>
+                                <template x-for="area in areas" :key="area.name">
+                                    <option :value="area.name" x-text="area.name"></option>
+                                </template>
+                            </select>
+                            <select x-model="filters.priceRange" class="px-4 py-4 text-gray-900 border-none rounded-xl focus:outline-none focus:ring-4 focus:ring-teal-300 form-input">
+                                <option value="">Price Range</option>
+                                <option value="0-10000000">Under KES 10M</option>
+                                <option value="10000000-25000000">KES 10M - 25M</option>
+                                <option value="25000000-50000000">KES 25M - 50M</option>
+                                <option value="50000000-100000000">KES 50M - 100M</option>
+                                <option value="100000000+">Above KES 100M</option>
+                            </select>
+                            <button @click="searchProperties()" class="btn-primary px-8 py-4 rounded-xl font-bold flex items-center justify-center">
+                                <i class="fas fa-search mr-2"></i>Search Homes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                        <div class="floating">
+                            <div class="text-4xl font-bold text-teal-600 mb-2" x-text="properties.length + '+'"></div>
+                            <div class="text-lg text-gray-600">Premium Houses</div>
+                        </div>
+                        <div class="floating" style="animation-delay: 0.5s;">
+                            <div class="text-4xl font-bold text-orange-600 mb-2">180+</div>
+                            <div class="text-lg text-gray-600">Happy Families</div>
+                        </div>
+                        <div class="floating" style="animation-delay: 1s;">
+                            <div class="text-4xl font-bold text-purple-600 mb-2" x-text="areas.length"></div>
+                            <div class="text-lg text-gray-600">Prime Areas</div>
+                        </div>
+                        <div class="floating" style="animation-delay: 1.5s;">
+                            <div class="text-4xl font-bold text-green-600 mb-2">8+</div>
+                            <div class="text-lg text-gray-600">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Houses -->
+            <div class="py-20 bg-gradient-to-b from-gray-50 to-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold text-gray-900 mb-6">Featured Premium Houses</h2>
+                        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Handpicked luxury homes in Nairobi's most prestigious neighborhoods</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <template x-for="property in featuredProperties" :key="property.id">
+                            <div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" @click="viewProperty(property.id)">
+                                <div class="relative">
+                                    <img :src="property.images[0]" :alt="property.title" class="w-full h-64 object-cover">
+                                    <div class="absolute top-4 left-4">
+                                        <span class="area-tag" x-text="property.area"></span>
+                                    </div>
+                                    <div class="absolute top-4 right-4">
+                                        <button @click.stop="toggleFavorite(property.id)" class="p-2 bg-white bg-opacity-80 rounded-full hover:bg-opacity-100 transition-colors">
+                                            <i class="fas fa-heart" :class="isFavorite(property.id) ? 'text-red-500' : 'text-gray-400'"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2" x-text="property.title"></h3>
+                                    <p class="text-gray-600 mb-4" x-text="property.description.substring(0, 100) + '...'"></p>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="price-tag" x-text="'KES ' + (property.price / 1000000).toFixed(1) + 'M'"></div>
+                                        <div class="text-sm text-gray-500" x-text="property.sqft + ' sqft'"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm text-gray-600">
+                                        <span><i class="fas fa-bed mr-1"></i><span x-text="property.bedrooms"></span> Beds</span>
+                                        <span><i class="fas fa-bath mr-1"></i><span x-text="property.bathrooms"></span> Baths</span>
+                                        <span><i class="fas fa-car mr-1"></i><span x-text="property.parking"></span> Cars</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <div class="text-center mt-12">
+                        <button @click="currentPage = 'properties'" class="btn-primary px-12 py-4 rounded-xl font-bold text-lg">
+                            View All Houses <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prime Areas -->
+            <div class="py-20 gradient-bg text-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold mb-6">Explore Nairobi's Prime Areas</h2>
+                        <p class="text-xl opacity-90 max-w-3xl mx-auto">Discover the best neighborhoods for your dream home</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <template x-for="area in featuredAreas" :key="area.name">
+                            <div class="glass-effect rounded-2xl p-8 text-center hover:scale-105 transition-transform cursor-pointer" @click="filterByArea(area.name)">
+                                <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <i :class="area.icon + ' text-3xl ' + area.iconColor"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4" x-text="area.name"></h3>
+                                <p class="opacity-90 mb-4" x-text="area.description"></p>
+                                <div class="text-2xl font-bold text-yellow-300" x-text="area.propertyCount + '+ Houses'"></div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Section -->
+            <div class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold text-gray-900 mb-6">Our Premium Services</h2>
+                        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Comprehensive real estate solutions tailored for Nairobi homebuyers</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <template x-for="service in services" :key="service.title">
+                            <div :class="'bg-gradient-to-br ' + service.bgGradient + ' p-8 rounded-2xl text-center hover:scale-105 transition-transform'">
+                                <div :class="'w-16 h-16 ' + service.iconBg + ' rounded-2xl flex items-center justify-center mx-auto mb-6'">
+                                    <i :class="service.icon + ' text-2xl text-white'"></i>
+                                </div>
+                                <h3 class="text-xl font-bold mb-4 text-gray-900" x-text="service.title"></h3>
+                                <p class="text-gray-700" x-text="service.description"></p>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Properties Section -->
+        <section x-show="currentPage === 'properties'" class="page-section">
+            <div class="py-8 bg-white min-h-screen">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                        <div>
+                            <h1 class="text-4xl font-bold text-gray-900 mb-2">Premium Nairobi Houses</h1>
+                            <p class="text-xl text-gray-600">Discover your dream home in Nairobi's finest neighborhoods</p>
+                        </div>
+                        <div class="flex space-x-4 mt-4 md:mt-0">
+                            <button @click="showModal('addProperty')" class="btn-primary px-6 py-3 rounded-xl font-medium">
+                                <i class="fas fa-plus mr-2"></i>List Your House
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Filters -->
+                    <div class="bg-gradient-to-r from-gray-50 to-gray-100 p-8 rounded-2xl mb-8 shadow-lg">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-3">Price Range</label>
+                                <select x-model="filters.priceRange" class="form-input">
+                                    <option value="">Any Price</option>
+                                    <option value="0-10000000">Under KES 10M</option>
+                                    <option value="10000000-25000000">KES 10M - 25M</option>
+                                    <option value="25000000-50000000">KES 25M - 50M</option>
+                                    <option value="50000000-100000000">KES 50M - 100M</option>
+                                    <option value="100000000+">Above KES 100M</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-3">Bedrooms</label>
+                                <select x-model="filters.bedrooms" class="form-input">
+                                    <option value="">Any</option>
+                                    <option value="2">2+ Bedrooms</option>
+                                    <option value="3">3+ Bedrooms</option>
+                                    <option value="4">4+ Bedrooms</option>
+                                    <option value="5">5+ Bedrooms</option>
+                                    <option value="6">6+ Bedrooms</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-3">Area</label>
+                                <select x-model="filters.area" class="form-input">
+                                    <option value="">All Areas</option>
+                                    <template x-for="area in areas" :key="area.name">
+                                        <option :value="area.name" x-text="area.name"></option>
+                                    </template>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-3">Sort By</label>
+                                <select x-model="filters.sortBy" class="form-input">
+                                    <option value="newest">Newest First</option>
+                                    <option value="price-asc">Price: Low to High</option>
+                                    <option value="price-desc">Price: High to Low</option>
+                                    <option value="area-asc">Size: Small to Large</option>
+                                    <option value="area-desc">Size: Large to Small</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mt-6">
+                            <button @click="applyFilters()" class="btn-primary px-8 py-3 rounded-xl font-medium">
+                                <i class="fas fa-filter mr-2"></i>Apply Filters
+                            </button>
+                            <button @click="clearFilters()" class="text-gray-600 hover:text-gray-800 font-medium">
+                                <i class="fas fa-times mr-2"></i>Clear All Filters
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Properties Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                        <template x-for="property in paginatedProperties" :key="property.id">
+                            <div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" @click="viewProperty(property.id)">
+                                <div class="relative">
+                                    <img :src="property.images[0]" :alt="property.title" class="w-full h-64 object-cover">
+                                    <div class="absolute top-4 left-4">
+                                        <span class="area-tag" x-text="property.area"></span>
+                                    </div>
+                                    <div class="absolute top-4 right-4">
+                                        <button @click.stop="toggleFavorite(property.id)" class="p-2 bg-white bg-opacity-80 rounded-full hover:bg-opacity-100 transition-colors">
+                                            <i class="fas fa-heart" :class="isFavorite(property.id) ? 'text-red-500' : 'text-gray-400'"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2" x-text="property.title"></h3>
+                                    <p class="text-gray-600 mb-4" x-text="property.description.substring(0, 100) + '...'"></p>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="price-tag" x-text="'KES ' + (property.price / 1000000).toFixed(1) + 'M'"></div>
+                                        <div class="text-sm text-gray-500" x-text="property.sqft + ' sqft'"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm text-gray-600">
+                                        <span><i class="fas fa-bed mr-1"></i><span x-text="property.bedrooms"></span> Beds</span>
+                                        <span><i class="fas fa-bath mr-1"></i><span x-text="property.bathrooms"></span> Baths</span>
+                                        <span><i class="fas fa-car mr-1"></i><span x-text="property.parking"></span> Cars</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="flex justify-center">
+                        <nav class="flex space-x-2">
+                            <button @click="currentPage > 1 && currentPage--" :disabled="currentPage === 1" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 disabled:opacity-50 font-medium">
+                                <i class="fas fa-chevron-left mr-2"></i>Previous
+                            </button>
+                            <template x-for="page in totalPages" :key="page">
+                                <button @click="currentPage = page" :class="currentPage === page ? 'bg-teal-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'" class="px-4 py-3 rounded-xl font-medium" x-text="page"></button>
+                            </template>
+                            <button @click="currentPage < totalPages && currentPage++" :disabled="currentPage === totalPages" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 disabled:opacity-50 font-medium">
+                                Next<i class="fas fa-chevron-right ml-2"></i>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Property Details Section -->
+        <section x-show="currentPage === 'propertyDetails'" class="page-section">
+            <div class="py-8 bg-white min-h-screen" x-show="selectedProperty">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="mb-6">
+                        <button @click="currentPage = 'properties'" class="text-teal-600 hover:text-teal-800 font-medium">
+                            <i class="fas fa-arrow-left mr-2"></i>Back to Properties
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2">
+                            <!-- Property Images -->
+                            <div class="mb-8">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <template x-for="(image, index) in selectedProperty.images" :key="index">
+                                        <img :src="image" :alt="selectedProperty.title" class="w-full h-64 object-cover rounded-2xl cursor-pointer hover:opacity-80 transition-opacity">
+                                    </template>
+                                </div>
+                            </div>
+                            
+                            <!-- Property Details -->
+                            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                                <div class="flex items-center justify-between mb-6">
+                                    <h1 class="text-3xl font-bold text-gray-900" x-text="selectedProperty.title"></h1>
+                                    <div class="area-tag" x-text="selectedProperty.area"></div>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold text-teal-600" x-text="selectedProperty.bedrooms"></div>
+                                        <div class="text-gray-600">Bedrooms</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold text-teal-600" x-text="selectedProperty.bathrooms"></div>
+                                        <div class="text-gray-600">Bathrooms</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold text-teal-600" x-text="selectedProperty.sqft"></div>
+                                        <div class="text-gray-600">Sq Ft</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold text-teal-600" x-text="selectedProperty.parking"></div>
+                                        <div class="text-gray-600">Parking</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-4">Description</h3>
+                                    <p class="text-gray-700 leading-relaxed" x-text="selectedProperty.description"></p>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-4">Features</h3>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <template x-for="feature in selectedProperty.features" :key="feature">
+                                            <div class="feature-badge" x-text="feature"></div>
+                                        </template>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-4">Amenities</h3>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <template x-for="amenity in selectedProperty.amenities" :key="amenity">
+                                            <div class="feature-badge" x-text="amenity"></div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="lg:col-span-1">
+                            <!-- Price and Contact -->
+                            <div class="bg-white rounded-2xl shadow-lg p-8 sticky top-24">
+                                <div class="text-center mb-6">
+                                    <div class="text-4xl font-bold text-teal-600 mb-2" x-text="'KES ' + (selectedProperty.price / 1000000).toFixed(1) + 'M'"></div>
+                                    <div class="text-gray-600" x-text="'KES ' + selectedProperty.price.toLocaleString()"></div>
+                                </div>
+                                
+                                <div class="space-y-4 mb-6">
+                                    <button @click="toggleFavorite(selectedProperty.id)" class="w-full btn-secondary">
+                                        <i class="fas fa-heart mr-2"></i>
+                                        <span x-text="isFavorite(selectedProperty.id) ? 'Remove from Favorites' : 'Add to Favorites'"></span>
+                                    </button>
+                                    <button @click="scheduleViewing(selectedProperty.id)" class="w-full btn-primary">
+                                        <i class="fas fa-calendar mr-2"></i>Schedule Viewing
+                                    </button>
+                                    <button @click="contactAgent(selectedProperty.id)" class="w-full border-2 border-teal-600 text-teal-600 hover:bg-teal-600 hover:text-white px-6 py-3 rounded-xl font-medium transition-colors">
+                                        <i class="fas fa-phone mr-2"></i>Contact Agent
+                                    </button>
+                                </div>
+                                
+                                <div class="border-t pt-6">
+                                    <h4 class="font-bold text-gray-900 mb-4">Property Agent</h4>
+                                    <div class="flex items-center space-x-4">
+                                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60&h=60&fit=crop&crop=face" alt="Agent" class="w-12 h-12 rounded-full">
+                                        <div>
+                                            <div class="font-semibold text-gray-900" x-text="selectedProperty.agent"></div>
+                                            <div class="text-sm text-gray-600">Licensed Real Estate Agent</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Areas Section -->
+        <section x-show="currentPage === 'areas'" class="page-section">
+            <div class="py-16 bg-white min-h-screen">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h1 class="text-4xl font-bold text-gray-900 mb-4">Nairobi's Prime Residential Areas</h1>
+                        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Explore the best neighborhoods in Nairobi for your dream home</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <template x-for="area in areas" :key="area.name">
+                            <div :class="'bg-gradient-to-br ' + area.bgGradient + ' rounded-2xl overflow-hidden shadow-xl hover:scale-105 transition-transform cursor-pointer'" @click="filterByArea(area.name)">
+                                <div class="p-8">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <h3 class="text-2xl font-bold text-gray-900" x-text="area.name"></h3>
+                                        <div class="area-tag" x-text="area.category"></div>
+                                    </div>
+                                    <p class="text-gray-700 mb-6" x-text="area.description"></p>
+                                    <div class="grid grid-cols-2 gap-4 mb-6">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold" :class="area.statColor" x-text="area.propertyCount + '+'"></div>
+                                            <div class="text-sm text-gray-600">Houses Available</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold" :class="area.statColor" x-text="'KES ' + area.avgPrice + 'M+'"></div>
+                                            <div class="text-sm text-gray-600">Average Price</div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <template x-for="feature in area.keyFeatures" :key="feature">
+                                            <div class="feature-badge" x-text="feature"></div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section x-show="currentPage === 'dashboard'" class="page-section">
+            <div class="py-8 bg-gray-50 min-h-screen">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="mb-8">
+                        <h1 class="text-4xl font-bold text-gray-900 mb-2">My Dashboard</h1>
+                        <p class="text-xl text-gray-600">Manage your house listings and account</p>
+                    </div>
+                    
+                    <!-- Dashboard Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-2xl shadow-lg">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-teal-100 rounded-xl">
+                                    <i class="fas fa-home text-2xl text-teal-600"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">My Houses</p>
+                                    <p class="text-3xl font-bold text-gray-900" x-text="userProperties.length"></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-2xl shadow-lg">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-green-100 rounded-xl">
+                                    <i class="fas fa-eye text-2xl text-green-600"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Total Views</p>
+                                    <p class="text-3xl font-bold text-gray-900">1,234</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-2xl shadow-lg">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-red-100 rounded-xl">
+                                    <i class="fas fa-heart text-2xl text-red-600"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Favorites</p>
+                                    <p class="text-3xl font-bold text-gray-900" x-text="userFavorites.length"></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-2xl shadow-lg">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-blue-100 rounded-xl">
+                                    <i class="fas fa-envelope text-2xl text-blue-600"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Inquiries</p>
+                                    <p class="text-3xl font-bold text-gray-900">23</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dashboard Content -->
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                        <!-- Tabs -->
+                        <div class="flex space-x-8 mb-8 border-b">
+                            <button @click="dashboardTab = 'myHouses'" :class="dashboardTab === 'myHouses' ? 'border-b-2 border-teal-600 text-teal-600' : 'text-gray-600 hover:text-teal-600'" class="pb-4 font-medium transition-colors">My Houses</button>
+                            <button @click="dashboardTab = 'favorites'" :class="dashboardTab === 'favorites' ? 'border-b-2 border-teal-600 text-teal-600' : 'text-gray-600 hover:text-teal-600'" class="pb-4 font-medium transition-colors">Favorites</button>
+                            <button @click="dashboardTab = 'analytics'" :class="dashboardTab === 'analytics' ? 'border-b-2 border-teal-600 text-teal-600' : 'text-gray-600 hover:text-teal-600'" class="pb-4 font-medium transition-colors">Analytics</button>
+                            <button @click="dashboardTab = 'settings'" :class="dashboardTab === 'settings' ? 'border-b-2 border-teal-600 text-teal-600' : 'text-gray-600 hover:text-teal-600'" class="pb-4 font-medium transition-colors">Settings</button>
+                        </div>
+                        
+                        <!-- My Houses Tab -->
+                        <div x-show="dashboardTab === 'myHouses'">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-2xl font-bold text-gray-900">My Property Listings</h3>
+                                <button @click="showModal('addProperty')" class="btn-primary">
+                                    <i class="fas fa-plus mr-2"></i>Add New Property
+                                </button>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <template x-for="property in userProperties" :key="property.id">
+                                    <div class="bg-gray-50 rounded-2xl overflow-hidden">
+                                        <img :src="property.images[0]" :alt="property.title" class="w-full h-48 object-cover">
+                                        <div class="p-6">
+                                            <h4 class="font-bold text-gray-900 mb-2" x-text="property.title"></h4>
+                                            <p class="text-gray-600 mb-4" x-text="property.area"></p>
+                                            <div class="flex justify-between items-center mb-4">
+                                                <span class="text-lg font-bold text-teal-600" x-text="'KES ' + (property.price / 1000000).toFixed(1) + 'M'"></span>
+                                                <span class="text-sm text-gray-500">Status: Active</span>
+                                            </div>
+                                            <div class="flex space-x-2">
+                                                <button class="flex-1 text-sm bg-teal-100 text-teal-700 py-2 rounded-lg hover:bg-teal-200 transition-colors">Edit</button>
+                                                <button class="flex-1 text-sm bg-red-100 text-red-700 py-2 rounded-lg hover:bg-red-200 transition-colors">Delete</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        
+                        <!-- Favorites Tab -->
+                        <div x-show="dashboardTab === 'favorites'">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">Favorite Properties</h3>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <template x-for="propertyId in userFavorites" :key="propertyId">
+                                    <div class="bg-gray-50 rounded-2xl overflow-hidden" x-data="{ favProperty: properties.find(p => p.id === propertyId) }">
+                                        <img :src="favProperty.images[0]" :alt="favProperty.title" class="w-full h-48 object-cover">
+                                        <div class="p-6">
+                                            <h4 class="font-bold text-gray-900 mb-2" x-text="favProperty.title"></h4>
+                                            <p class="text-gray-600 mb-4" x-text="favProperty.area"></p>
+                                            <div class="flex justify-between items-center mb-4">
+                                                <span class="text-lg font-bold text-teal-600" x-text="'KES ' + (favProperty.price / 1000000).toFixed(1) + 'M'"></span>
+                                            </div>
+                                            <div class="flex space-x-2">
+                                                <button @click="viewProperty(favProperty.id)" class="flex-1 btn-primary text-sm py-2">View Details</button>
+                                                <button @click="toggleFavorite(favProperty.id)" class="px-4 py-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors">
+                                                    <i class="fas fa-heart-broken"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        
+                        <!-- Analytics Tab -->
+                        <div x-show="dashboardTab === 'analytics'">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">Analytics Overview</h3>
+                            
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <div class="bg-gray-50 rounded-2xl p-6">
+                                    <h4 class="text-lg font-bold text-gray-900 mb-4">Monthly Property Views</h4>
+                                    <canvas id="viewsChart" style="height: 300px;"></canvas>
+                                </div>
+                                
+                                <div class="bg-gray-50 rounded-2xl p-6">
+                                    <h4 class="text-lg font-bold text-gray-900 mb-4">Inquiries by Area</h4>
+                                    <canvas id="inquiriesChart" style="height: 300px;"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Settings Tab -->
+                        <div x-show="dashboardTab === 'settings'">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">Account Settings</h3>
+                            
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <div class="bg-gray-50 rounded-2xl p-6">
+                                    <h4 class="text-lg font-bold text-gray-900 mb-4">Personal Information</h4>
+                                    <form class="space-y-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                            <input type="text" x-model="user.name" class="form-input">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                            <input type="email" x-model="user.email" class="form-input">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                                            <input type="tel" x-model="user.phone" class="form-input">
+                                        </div>
+                                        <button type="submit" class="btn-primary">Update Information</button>
+                                    </form>
+                                </div>
+                                
+                                <div class="bg-gray-50 rounded-2xl p-6">
+                                    <h4 class="text-lg font-bold text-gray-900 mb-4">Preferences</h4>
+                                    <form class="space-y-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Areas</label>
+                                            <select multiple class="form-input" style="height: 120px;">
+                                                <template x-for="area in areas" :key="area.name">
+                                                    <option :value="area.name" x-text="area.name"></option>
+                                                </template>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Price Range</label>
+                                            <select class="form-input">
+                                                <option value="0-10000000">Under KES 10M</option>
+                                                <option value="10000000-25000000">KES 10M - 25M</option>
+                                                <option value="25000000-50000000">KES 25M - 50M</option>
+                                                <option value="50000000-100000000">KES 50M - 100M</option>
+                                                <option value="100000000+">Above KES 100M</option>
+                                            </select>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="emailNotifications" class="mr-2">
+                                            <label for="emailNotifications" class="text-sm text-gray-700">Email notifications for new properties</label>
+                                        </div>
+                                        <button type="submit" class="btn-primary">Save Preferences</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section x-show="currentPage === 'about'" class="page-section">
+            <div class="py-16 bg-white min-h-screen">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Hero Section -->
+                    <div class="text-center mb-20">
+                        <h1 class="text-5xl font-bold text-gray-900 mb-6">About NairobiHomes</h1>
+                        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Your trusted partner in finding premium homes across Nairobi's most desirable neighborhoods</p>
+                    </div>
+                    
+                    <!-- Company Story -->
+                    <div class="mb-20">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <h2 class="text-3xl font-bold text-gray-900 mb-6">Our Story</h2>
+                                <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                                    Founded in 2015, NairobiHomes has been at the forefront of Nairobi's premium real estate market. We understand that finding the perfect home is more than just a transaction – it's about discovering a place where families can build their futures and create lasting memories.
+                                </p>
+                                <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                                    Our deep understanding of Nairobi's diverse neighborhoods, from the leafy suburbs of Karen to the vibrant communities of Westlands, allows us to match our clients with properties that truly fit their lifestyle and aspirations.
+                                </p>
+                                <div class="grid grid-cols-2 gap-6">
+                                    <div class="text-center">
+                                        <div class="text-3xl font-bold text-teal-600 mb-2">350+</div>
+                                        <div class="text-gray-600">Homes Sold</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-3xl font-bold text-teal-600 mb-2">180+</div>
+                                        <div class="text-gray-600">Happy Families</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-br from-teal-50 to-teal-100 rounded-2xl p-8">
+                                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=400&fit=crop" alt="Modern Nairobi Home" class="w-full rounded-2xl shadow-lg">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mission & Vision -->
+                    <div class="mb-20">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                            <div class="bg-gradient-to-br from-teal-50 to-teal-100 rounded-2xl p-8">
+                                <div class="w-16 h-16 bg-teal-600 rounded-2xl flex items-center justify-center mb-6">
+                                    <i class="fas fa-bullseye text-2xl text-white"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-900 mb-4">Our Mission</h3>
+                                <p class="text-gray-700 leading-relaxed">
+                                    To provide exceptional real estate services that connect families with their dream homes in Nairobi, while maintaining the highest standards of integrity, professionalism, and customer satisfaction.
+                                </p>
+                            </div>
+                            
+                            <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-8">
+                                <div class="w-16 h-16 bg-orange-600 rounded-2xl flex items-center justify-center mb-6">
+                                    <i class="fas fa-eye text-2xl text-white"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-900 mb-4">Our Vision</h3>
+                                <p class="text-gray-700 leading-relaxed">
+                                    To be Nairobi's premier real estate platform, known for our innovative approach, deep market knowledge, and unwavering commitment to helping families find homes that perfectly match their dreams and lifestyles.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Team Members -->
+                    <div class="mb-20">
+                        <div class="text-center mb-16">
+                            <h2 class="text-4xl font-bold text-gray-900 mb-6">Meet Our Expert Team</h2>
+                            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Our experienced professionals are dedicated to helping you find your perfect home</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition-transform">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=300&fit=crop&crop=face" alt="David Mwangi" class="w-full h-64 object-cover">
+                                <div class="p-6 text-center">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">David Mwangi</h3>
+                                    <p class="text-teal-600 font-medium mb-4">Founder & CEO</p>
+                                    <p class="text-gray-600 mb-4">15+ years in Nairobi real estate with expertise in luxury properties.</p>
+                                    <div class="flex justify-center space-x-3">
+                                        <a href="#" class="text-gray-400 hover:text-teal-600 transition-colors"><i class="fab fa-linkedin"></i></a>
+                                        <a href="#" class="text-gray-400 hover:text-teal-600 transition-colors"><i class="fab fa-twitter"></i></a>
+                                        <a href="#" class="text-gray-400 hover:text-teal-600 transition-colors"><i class="fas fa-envelope"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition-transform">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616c6d7ba2c?w=400&h=300&fit=crop&crop=face" alt="Grace Wanjiku" class="w-full h-64 object-cover">
+                                <div class="p-6 text-center">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Grace Wanjiku</h3>
+                                    <p class="text-teal-600 font-medium mb-4">Head of Sales</p>
+                                    <p class="text-gray-600 mb-4">Specialist in Karen and Muthaiga luxury home market.</p>
+                                    <div class="flex justify-center space-x-3">
+                                        <a href="#" class="text-gray-400 hover:text-teal-600 transition-colors"><i class="fab fa-linkedin"></i></a>
+                                        <a href="#" class="text-gray-400 hover:text-teal-600 transition-colors"><i class="fab fa-twitter"></i></a>
+                                        <a href="#" class="text-gray-400 hover:text-teal-600 transition-colors"><i class="fas fa-envelope"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition-transform">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop&crop=face" alt="James Ochieng" class="w-full h-64 object-cover">
+                                <div class="p-6 text-center">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">James Ochieng</h3>
+                                    <p class="text-teal-600 font-medium mb-4">Senior Property Consultant</p>
+                                    <p class="text-gray-600 mb-4">Expert in Westlands and Kilimani residential properties.</p>
+                                    <div class="flex justify-center space-x-3">
+                                        <a href="#" class="text-gray-400 hover:text-teal-600 transition-colors"><i class="fab fa-linkedin"></i></a>
+                                        <a href="#" class="text-gray-400 hover:text-teal-600 transition-colors"><i class="fab fa-twitter"></i></a>
+                                        <a href="#" class="text-gray-400 hover:text-teal-600 transition-colors"><i class="fas fa-envelope"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Core Values -->
+                    <div class="mb-20">
+                        <div class="text-center mb-16">
+                            <h2 class="text-4xl font-bold text-gray-900 mb-6">Our Core Values</h2>
+                            <p class="text-xl text-gray-600 max-w-3xl mx-auto">The principles that guide everything we do</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-teal-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-shield-alt text-3xl text-teal-600"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-4">Integrity</h3>
+                                <p class="text-gray-600">Honest, transparent dealings in every transaction and relationship.</p>
+                            </div>
+                            
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-orange-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-star text-3xl text-orange-600"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-4">Excellence</h3>
+                                <p class="text-gray-600">Delivering exceptional service that exceeds expectations.</p>
+                            </div>
+                            
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-users text-3xl text-purple-600"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-4">Community</h3>
+                                <p class="text-gray-600">Building strong relationships within Nairobi's neighborhoods.</p>
+                            </div>
+                            
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-lightbulb text-3xl text-green-600"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-4">Innovation</h3>
+                                <p class="text-gray-600">Using technology to enhance the home-buying experience.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section x-show="currentPage === 'contact'" class="page-section">
+            <div class="py-16 bg-white min-h-screen">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h1 class="text-4xl font-bold text-gray-900 mb-6">Get in Touch</h1>
+                        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Ready to find your dream home? Contact our expert team today</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                        <!-- Contact Form -->
+                        <div class="bg-gradient-to-br from-teal-50 to-teal-100 rounded-2xl p-8">
+                            <h2 class="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h2>
+                            <form @submit.prevent="submitContact()" class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                        <input type="text" x-model="contactForm.name" required class="form-input">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                        <input type="email" x-model="contactForm.email" required class="form-input">
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                        <input type="tel" x-model="contactForm.phone" class="form-input">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Area of Interest</label>
+                                        <select x-model="contactForm.area" class="form-input">
+                                            <option value="">Select an area</option>
+                                            <template x-for="area in areas" :key="area.name">
+                                                <option :value="area.name" x-text="area.name"></option>
+                                            </template>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Budget Range</label>
+                                    <select x-model="contactForm.budget" class="form-input">
+                                        <option value="">Select budget range</option>
+                                        <option value="0-10000000">Under KES 10M</option>
+                                        <option value="10000000-25000000">KES 10M - 25M</option>
+                                        <option value="25000000-50000000">KES 25M - 50M</option>
+                                        <option value="50000000-100000000">KES 50M - 100M</option>
+                                        <option value="100000000+">Above KES 100M</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                    <textarea x-model="contactForm.message" rows="5" required class="form-input"></textarea>
+                                </div>
+                                
+                                <button type="submit" class="w-full btn-primary py-4 text-lg">
+                                    <i class="fas fa-paper-plane mr-2"></i>Send Message
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- Contact Information -->
+                        <div class="space-y-8">
+                            <div class="bg-white rounded-2xl shadow-lg p-8">
+                                <h3 class="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
+                                
+                                <div class="space-y-6">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center">
+                                            <i class="fas fa-map-marker-alt text-teal-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Office Address</h4>
+                                            <p class="text-gray-600">ABC Place, Waiyaki Way<br>Westlands, Nairobi</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center">
+                                            <i class="fas fa-phone text-teal-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Phone Numbers</h4>
+                                            <p class="text-gray-600">+254 700 123 456<br>+254 733 789 012</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center">
+                                            <i class="fas fa-envelope text-teal-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Email Addresses</h4>
+                                            <p class="text-gray-600">info@nairobiohomes.co.ke<br>sales@nairobiohomes.co.ke</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center">
+                                            <i class="fas fa-clock text-teal-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Business Hours</h4>
+                                            <p class="text-gray-600">Mon - Fri: 8:00 AM - 6:00 PM<br>Sat: 9:00 AM - 4:00 PM<br>Sun: By appointment</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Social Media -->
+                            <div class="bg-white rounded-2xl shadow-lg p-8">
+                                <h3 class="text-2xl font-bold text-gray-900 mb-6">Follow Us</h3>
+                                <div class="flex space-x-4">
+                                    <a href="#" class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="#" class="w-12 h-12 bg-blue-400 rounded-xl flex items-center justify-center text-white hover:bg-blue-500 transition-colors">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                    <a href="#" class="w-12 h-12 bg-pink-600 rounded-xl flex items-center justify-center text-white hover:bg-pink-700 transition-colors">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                    <a href="#" class="w-12 h-12 bg-blue-700 rounded-xl flex items-center justify-center text-white hover:bg-blue-800 transition-colors">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <a href="#" class="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center text-white hover:bg-green-700 transition-colors">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- Emergency Contact -->
+                            <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-8">
+                                <h3 class="text-xl font-bold text-gray-900 mb-4">24/7 Emergency Support</h3>
+                                <p class="text-gray-700 mb-4">For urgent property matters or emergencies, contact our 24/7 support line.</p>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-phone text-white"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-900">+254 711 HOMES (46637)</p>
+                                        <p class="text-sm text-gray-600">Available 24/7</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">
+                        <i class="fas fa-home mr-2 text-teal-400"></i>NairobiHomes
+                    </h3>
+                    <p class="text-gray-400 mb-6">Your trusted partner in finding premium homes across Nairobi's finest neighborhoods.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" @click="currentPage = 'home'" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#" @click="currentPage = 'properties'" class="text-gray-400 hover:text-white transition-colors">Houses</a></li>
+                        <li><a href="#" @click="currentPage = 'areas'" class="text-gray-400 hover:text-white transition-colors">Areas</a></li>
+                        <li><a href="#" @click="currentPage = 'about'" class="text-gray-400 hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" @click="currentPage = 'contact'" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Prime Areas</h4>
+                    <ul class="space-y-3">
+                        <template x-for="area in areas.slice(0, 6)" :key="area.name">
+                            <li>
+                                <a href="#" @click="filterByArea(area.name)" class="text-gray-400 hover:text-white transition-colors" x-text="area.name"></a>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Contact Info</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-teal-400"></i>
+                            ABC Place, Waiyaki Way, Westlands
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-teal-400"></i>
+                            +254 700 123 456
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-teal-400"></i>
+                            info@nairobiohomes.co.ke
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">© 2024 NairobiHomes. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div class="modal" :class="{ active: activeModal === 'login' }">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Welcome Back</h3>
+                <button @click="closeModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form @submit.prevent="login()" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <input type="email" x-model="loginForm.email" required class="form-input">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" x-model="loginForm.password" required class="form-input">
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input type="checkbox" x-model="loginForm.remember" class="mr-2">
+                        <label class="text-sm text-gray-600">Remember me</label>
+                    </div>
+                    <a href="#" class="text-sm text-teal-600 hover:text-teal-800">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="w-full btn-primary py-3 text-lg">Sign In</button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">Don't have an account? 
+                    <a href="#" @click="showModal('register')" class="text-teal-600 hover:text-teal-800 font-medium">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" :class="{ active: activeModal === 'register' }">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Create Account</h3>
+                <button @click="closeModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form @submit.prevent="register()" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" x-model="registerForm.name" required class="form-input">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <input type="email" x-model="registerForm.email" required class="form-input">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                    <input type="tel" x-model="registerForm.phone" required class="form-input">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" x-model="registerForm.password" required class="form-input">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                    <input type="password" x-model="registerForm.confirmPassword" required class="form-input">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">I'm interested in</label>
+                    <select x-model="registerForm.interest" class="form-input">
+                        <option value="buying">Buying a home</option>
+                        <option value="selling">Selling a home</option>
+                        <option value="renting">Renting a home</option>
+                        <option value="investing">Real estate investment</option>
+                    </select>
+                </div>
+                
+                <div class="flex items-center">
+                    <input type="checkbox" x-model="registerForm.terms" required class="mr-2">
+                    <label class="text-sm text-gray-600">I agree to the Terms of Service and Privacy Policy</label>
+                </div>
+                
+                <button type="submit" class="w-full btn-primary py-3 text-lg">Create Account</button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">Already have an account? 
+                    <a href="#" @click="showModal('login')" class="text-teal-600 hover:text-teal-800 font-medium">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Property Modal -->
+    <div class="modal" :class="{ active: activeModal === 'addProperty' }" style="padding: 2rem;">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full mx-4 p-8 max-h-screen overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">List Your Property</h3>
+                <button @click="closeModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form @submit.prevent="addProperty()" class="space-y-8">
+                <!-- Basic Information -->
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Basic Information</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Property Title</label>
+                            <input type="text" x-model="addPropertyForm.title" required class="form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Price (KES)</label>
+                            <input type="number" x-model="addPropertyForm.price" required class="form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Area</label>
+                            <select x-model="addPropertyForm.area" required class="form-input">
+                                <option value="">Select area</option>
+                                <template x-for="area in areas" :key="area.name">
+                                    <option :value="area.name" x-text="area.name"></option>
+                                </template>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Property Type</label>
+                            <select x-model="addPropertyForm.type" required class="form-input">
+                                <option value="">Select type</option>
+                                <option value="Villa">Villa</option>
+                                <option value="Townhouse">Townhouse</option>
+                                <option value="Apartment">Apartment</option>
+                                <option value="Bungalow">Bungalow</option>
+                                <option value="Maisonette">Maisonette</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property Details -->
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Property Details</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Bedrooms</label>
+                            <input type="number" x-model="addPropertyForm.bedrooms" required class="form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Bathrooms</label>
+                            <input type="number" x-model="addPropertyForm.bathrooms" required class="form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Parking Spaces</label>
+                            <input type="number" x-model="addPropertyForm.parking" required class="form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Square Feet</label>
+                            <input type="number" x-model="addPropertyForm.sqft" required class="form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Year Built</label>
+                            <input type="number" x-model="addPropertyForm.yearBuilt" class="form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Lot Size (acres)</label>
+                            <input type="number" step="0.1" x-model="addPropertyForm.lotSize" class="form-input">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Description -->
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Description</h4>
+                    <textarea x-model="addPropertyForm.description" rows="4" required class="form-input" placeholder="Describe your property..."></textarea>
+                </div>
+                
+                <!-- Contact Information -->
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Contact Information</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Contact Name</label>
+                            <input type="text" x-model="addPropertyForm.contact.name" required class="form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Contact Phone</label>
+                            <input type="tel" x-model="addPropertyForm.contact.phone" required class="form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Contact Email</label>
+                            <input type="email" x-model="addPropertyForm.contact.email" required class="form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Agent Name</label>
+                            <input type="text" x-model="addPropertyForm.agent" class="form-input">
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="w-full btn-primary py-4 text-lg">
+                    <i class="fas fa-plus mr-2"></i>List Property
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function nairobiHomesApp() {
+            return {
+                // Core State
+                currentPage: 'home',
+                activeModal: null,
+                dashboardTab: 'myHouses',
+                searchQuery: '',
+                selectedProperty: null,
+                
+                // User State
+                user: {
+                    isLoggedIn: false,
+                    name: '',
+                    email: '',
+                    phone: '',
+                    id: null
+                },
+                
+                // Forms
+                loginForm: {
+                    email: '',
+                    password: '',
+                    remember: false
+                },
+                
+                registerForm: {
+                    name: '',
+                    email: '',
+                    phone: '',
+                    password: '',
+                    confirmPassword: '',
+                    interest: 'buying',
+                    terms: false
+                },
+                
+                contactForm: {
+                    name: '',
+                    email: '',
+                    phone: '',
+                    area: '',
+                    budget: '',
+                    message: ''
+                },
+                
+                addPropertyForm: {
+                    title: '',
+                    price: '',
+                    area: '',
+                    type: '',
+                    bedrooms: '',
+                    bathrooms: '',
+                    parking: '',
+                    sqft: '',
+                    yearBuilt: '',
+                    lotSize: '',
+                    description: '',
+                    contact: {
+                        name: '',
+                        phone: '',
+                        email: ''
+                    },
+                    agent: ''
+                },
+                
+                // Filters and Pagination
+                filters: {
+                    area: '',
+                    priceRange: '',
+                    bedrooms: '',
+                    sortBy: 'newest'
+                },
+                
+                currentPage: 1,
+                itemsPerPage: 9,
+                
+                // User Data
+                userFavorites: JSON.parse(localStorage.getItem('favorites')) || [],
+                userProperties: JSON.parse(localStorage.getItem('userProperties')) || [],
+                
+                // Database Initialization
+                init() {
+                    this.loadData();
+                    this.loadUserState();
+                    this.$nextTick(() => {
+                        this.initCharts();
+                    });
+                },
+                
+                loadData() {
+                    // Initialize data if not exists
+                    if (!localStorage.getItem('properties')) {
+                        localStorage.setItem('properties', JSON.stringify(this.sampleProperties));
+                    }
+                    if (!localStorage.getItem('areas')) {
+                        localStorage.setItem('areas', JSON.stringify(this.sampleAreas));
+                    }
+                    if (!localStorage.getItem('services')) {
+                        localStorage.setItem('services', JSON.stringify(this.sampleServices));
+                    }
+                },
+                
+                loadUserState() {
+                    const savedUser = localStorage.getItem('currentUser');
+                    if (savedUser) {
+                        this.user = JSON.parse(savedUser);
+                    }
+                },
+                
+                // Data Properties
+                get properties() {
+                    return JSON.parse(localStorage.getItem('properties')) || this.sampleProperties;
+                },
+                
+                get areas() {
+                    return JSON.parse(localStorage.getItem('areas')) || this.sampleAreas;
+                },
+                
+                get services() {
+                    return JSON.parse(localStorage.getItem('services')) || this.sampleServices;
+                },
+                
+                get featuredProperties() {
+                    return this.properties.slice(0, 6);
+                },
+                
+                get featuredAreas() {
+                    return this.areas.slice(0, 3);
+                },
+                
+                get filteredProperties() {
+                    let filtered = [...this.properties];
+                    
+                    // Apply search query
+                    if (this.searchQuery) {
+                        const query = this.searchQuery.toLowerCase();
+                        filtered = filtered.filter(property => 
+                            property.title.toLowerCase().includes(query) ||
+                            property.area.toLowerCase().includes(query) ||
+                            property.description.toLowerCase().includes(query)
+                        );
+                    }
+                    
+                    // Apply area filter
+                    if (this.filters.area) {
+                        filtered = filtered.filter(property => property.area === this.filters.area);
+                    }
+                    
+                    // Apply price range filter
+                    if (this.filters.priceRange) {
+                        const [min, max] = this.filters.priceRange.split('-').map(Number);
+                        filtered = filtered.filter(property => {
+                            if (this.filters.priceRange.includes('+')) {
+                                return property.price >= min;
+                            }
+                            return property.price >= min && property.price <= max;
+                        });
+                    }
+                    
+                    // Apply bedrooms filter
+                    if (this.filters.bedrooms) {
+                        filtered = filtered.filter(property => property.bedrooms >= parseInt(this.filters.bedrooms));
+                    }
+                    
+                    // Apply sorting
+                    switch (this.filters.sortBy) {
+                        case 'price-asc':
+                            filtered.sort((a, b) => a.price - b.price);
+                            break;
+                        case 'price-desc':
+                            filtered.sort((a, b) => b.price - a.price);
+                            break;
+                        case 'area-asc':
+                            filtered.sort((a, b) => a.sqft - b.sqft);
+                            break;
+                        case 'area-desc':
+                            filtered.sort((a, b) => b.sqft - a.sqft);
+                            break;
+                        default:
+                            filtered.sort((a, b) => b.id - a.id);
+                    }
+                    
+                    return filtered;
+                },
+                
+                get paginatedProperties() {
+                    const start = (this.currentPage - 1) * this.itemsPerPage;
+                    return this.filteredProperties.slice(start, start + this.itemsPerPage);
+                },
+                
+                get totalPages() {
+                    return Math.ceil(this.filteredProperties.length / this.itemsPerPage);
+                },
+                
+                // Navigation Methods
+                showModal(modal) {
+                    this.activeModal = modal;
+                },
+                
+                closeModal() {
+                    this.activeModal = null;
+                },
+                
+                // Property Methods
+                viewProperty(id) {
+                    this.selectedProperty = this.properties.find(p => p.id === id);
+                    this.currentPage = 'propertyDetails';
+                },
+                
+                toggleFavorite(id) {
+                    const index = this.userFavorites.indexOf(id);
+                    if (index === -1) {
+                        this.userFavorites.push(id);
+                    } else {
+                        this.userFavorites.splice(index, 1);
+                    }
+                    localStorage.setItem('favorites', JSON.stringify(this.userFavorites));
+                },
+                
+                isFavorite(id) {
+                    return this.userFavorites.includes(id);
+                },
+                
+                // Filter Methods
+                searchProperties() {
+                    this.currentPage = 'properties';
+                    this.currentPage = 1;
+                },
+                
+                applyFilters() {
+                    this.currentPage = 1;
+                },
+                
+                clearFilters() {
+                    this.filters = {
+                        area: '',
+                        priceRange: '',
+                        bedrooms: '',
+                        sortBy: 'newest'
+                    };
+                    this.searchQuery = '';
+                    this.currentPage = 1;
+                },
+                
+                filterByArea(area) {
+                    this.filters.area = area;
+                    this.currentPage = 'properties';
+                    this.currentPage = 1;
+                },
+                
+                // Form Submission Methods
+                login() {
+                    // Simulate login
+                    this.user = {
+                        isLoggedIn: true,
+                        name: 'John Doe',
+                        email: this.loginForm.email,
+                        phone: '+254 700 123 456',
+                        id: 1
+                    };
+                    localStorage.setItem('currentUser', JSON.stringify(this.user));
+                    this.closeModal();
+                    alert('Login successful!');
+                },
+                
+                register() {
+                    if (this.registerForm.password !== this.registerForm.confirmPassword) {
+                        alert('Passwords do not match!');
+                        return;
+                    }
+                    
+                    // Simulate registration
+                    this.user = {
+                        isLoggedIn: true,
+                        name: this.registerForm.name,
+                        email: this.registerForm.email,
+                        phone: this.registerForm.phone,
+                        id: Date.now()
+                    };
+                    localStorage.setItem('currentUser', JSON.stringify(this.user));
+                    this.closeModal();
+                    alert('Registration successful!');
+                },
+                
+                logout() {
+                    this.user = {
+                        isLoggedIn: false,
+                        name: '',
+                        email: '',
+                        phone: '',
+                        id: null
+                    };
+                    localStorage.removeItem('currentUser');
+                    this.currentPage = 'home';
+                },
+                
+                submitContact() {
+                    // Simulate contact form submission
+                    console.log('Contact form submitted:', this.contactForm);
+                    alert('Thank you for your message! We will contact you soon.');
+                    
+                    // Reset form
+                    this.contactForm = {
+                        name: '',
+                        email: '',
+                        phone: '',
+                        area: '',
+                        budget: '',
+                        message: ''
+                    };
+                },
+                
+                addProperty() {
+                    // Simulate adding property
+                    const newProperty = {
+                        id: Date.now(),
+                        title: this.addPropertyForm.title,
+                        price: parseInt(this.addPropertyForm.price),
+                        area: this.addPropertyForm.area,
+                        type: this.addPropertyForm.type,
+                        bedrooms: parseInt(this.addPropertyForm.bedrooms),
+                        bathrooms: parseInt(this.addPropertyForm.bathrooms),
+                        parking: parseInt(this.addPropertyForm.parking),
+                        sqft: parseInt(this.addPropertyForm.sqft),
+                        description: this.addPropertyForm.description,
+                        images: [
+                            'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&h=600&fit=crop'
+                        ],
+                        features: ['Garden', 'Security', 'Parking'],
+                        amenities: ['Swimming Pool', 'Gym', 'Shopping Center'],
+                        contact: this.addPropertyForm.contact,
+                        agent: this.addPropertyForm.agent || 'Property Owner',
+                        dateAdded: new Date().toISOString()
+                    };
+                    
+                    // Add to properties
+                    const properties = JSON.parse(localStorage.getItem('properties')) || [];
+                    properties.unshift(newProperty);
+                    localStorage.setItem('properties', JSON.stringify(properties));
+                    
+                    // Add to user properties
+                    this.userProperties.unshift(newProperty);
+                    localStorage.setItem('userProperties', JSON.stringify(this.userProperties));
+                    
+                    this.closeModal();
+                    alert('Property listed successfully!');
+                    
+                    // Reset form
+                    this.addPropertyForm = {
+                        title: '',
+                        price: '',
+                        area: '',
+                        type: '',
+                        bedrooms: '',
+                        bathrooms: '',
+                        parking: '',
+                        sqft: '',
+                        yearBuilt: '',
+                        lotSize: '',
+                        description: '',
+                        contact: {
+                            name: '',
+                            phone: '',
+                            email: ''
+                        },
+                        agent: ''
+                    };
+                },
+                
+                // Utility Methods
+                scheduleViewing(id) {
+                    alert('Viewing scheduled! We will contact you to confirm the appointment.');
+                },
+                
+                contactAgent(id) {
+                    alert('Agent contact information will be provided via email.');
+                },
+                
+                // Chart Initialization
+                initCharts() {
+                    // Views Chart
+                    const viewsCtx = document.getElementById('viewsChart');
+                    if (viewsCtx) {
+                        new Chart(viewsCtx, {
+                            type: 'line',
+                            data: {
+                                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                                datasets: [{
+                                    label: 'Property Views',
+                                    data: [65, 59, 80, 81, 56, 85],
+                                    borderColor: '#0D9488',
+                                    backgroundColor: 'rgba(13, 148, 136, 0.1)',
+                                    tension: 0.4
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true
+                                    }
+                                }
+                            }
+                        });
+                    }
+                    
+                    // Inquiries Chart
+                    const inquiriesCtx = document.getElementById('inquiriesChart');
+                    if (inquiriesCtx) {
+                        new Chart(inquiriesCtx, {
+                            type: 'doughnut',
+                            data: {
+                                labels: ['Karen', 'Westlands', 'Kilimani', 'Lavington', 'Others'],
+                                datasets: [{
+                                    data: [30, 25, 20, 15, 10],
+                                    backgroundColor: [
+                                        '#0D9488',
+                                        '#F97316',
+                                        '#8B5CF6',
+                                        '#EF4444',
+                                        '#10B981'
+                                    ]
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false
+                            }
+                        });
+                    }
+                },
+                
+                // Sample Data
+                sampleProperties: [
+                    {
+                        id: 1,
+                        title: "Luxury 5-Bedroom Villa in Karen",
+                        price: 45000000,
+                        area: "Karen",
+                        type: "Villa",
+                        bedrooms: 5,
+                        bathrooms: 6,
+                        parking: 4,
+                        sqft: 4500,
+                        description: "Stunning luxury villa with expansive gardens, swimming pool, and panoramic views. Perfect for families seeking elegance and comfort in Karen's prestigious neighborhood.",
+                        images: [
+                            "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600047509782-20d39509ea6c?w=800&h=600&fit=crop"
+                        ],
+                        features: ["Swimming Pool", "Garden", "Security", "Parking", "Modern Kitchen", "Walk-in Closets"],
+                        amenities: ["24/7 Security", "Backup Generator", "Borehole Water", "DSTV", "Internet Ready", "Servant Quarter"],
+                        contact: {
+                            name: "Grace Wanjiku",
+                            phone: "+254 722 345 678",
+                            email: "grace@nairobiohomes.co.ke"
+                        },
+                        agent: "Grace Wanjiku",
+                        dateAdded: "2024-01-15"
+                    },
+                    {
+                        id: 2,
+                        title: "Modern 4-Bedroom Townhouse in Westlands",
+                        price: 28000000,
+                        area: "Westlands",
+                        type: "Townhouse",
+                        bedrooms: 4,
+                        bathrooms: 4,
+                        parking: 2,
+                        sqft: 3200,
+                        description: "Contemporary townhouse in the heart of Westlands with modern amenities, close to shopping centers and business district. Perfect for professionals and families.",
+                        images: [
+                            "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&h=600&fit=crop"
+                        ],
+                        features: ["Modern Kitchen", "En-suite Bedrooms", "Parking", "Security", "Balcony", "Study Room"],
+                        amenities: ["Gym", "Swimming Pool", "Shopping Center", "Restaurants", "Public Transport", "Security"],
+                        contact: {
+                            name: "James Ochieng",
+                            phone: "+254 733 456 789",
+                            email: "james@nairobiohomes.co.ke"
+                        },
+                        agent: "James Ochieng",
+                        dateAdded: "2024-01-20"
+                    },
+                    {
+                        id: 3,
+                        title: "Elegant 6-Bedroom Mansion in Muthaiga",
+                        price: 85000000,
+                        area: "Muthaiga",
+                        type: "Mansion",
+                        bedrooms: 6,
+                        bathrooms: 8,
+                        parking: 6,
+                        sqft: 6500,
+                        description: "Historic elegance meets modern luxury in this stunning Muthaiga mansion. Features mature gardens, swimming pool, and guest cottage on a full acre.",
+                        images: [
+                            "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&h=600&fit=crop"
+                        ],
+                        features: ["Swimming Pool", "Guest Cottage", "Mature Garden", "Security", "Staff Quarters", "Wine Cellar"],
+                        amenities: ["Golf Course Nearby", "24/7 Security", "Backup Generator", "Borehole", "DSTV", "Fiber Internet"],
+                        contact: {
+                            name: "David Mwangi",
+                            phone: "+254 700 123 456",
+                            email: "david@nairobiohomes.co.ke"
+                        },
+                        agent: "David Mwangi",
+                        dateAdded: "2024-01-18"
+                    },
+                    {
+                        id: 4,
+                        title: "Stylish 3-Bedroom Apartment in Kilimani",
+                        price: 18000000,
+                        area: "Kilimani",
+                        type: "Apartment",
+                        bedrooms: 3,
+                        bathrooms: 3,
+                        parking: 2,
+                        sqft: 2100,
+                        description: "Modern apartment with stunning city views, premium finishes, and excellent security. Located in a prime Kilimani location with easy access to amenities.",
+                        images: [
+                            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600047509782-20d39509ea6c?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop"
+                        ],
+                        features: ["City Views", "Modern Kitchen", "En-suite Bedrooms", "Balcony", "Security", "Elevator"],
+                        amenities: ["Gym", "Swimming Pool", "Shopping Mall", "Restaurants", "Parking", "24/7 Security"],
+                        contact: {
+                            name: "Mary Njeri",
+                            phone: "+254 711 567 890",
+                            email: "mary@nairobiohomes.co.ke"
+                        },
+                        agent: "Mary Njeri",
+                        dateAdded: "2024-01-22"
+                    },
+                    {
+                        id: 5,
+                        title: "Luxurious 5-Bedroom Villa in Lavington",
+                        price: 52000000,
+                        area: "Lavington",
+                        type: "Villa",
+                        bedrooms: 5,
+                        bathrooms: 6,
+                        parking: 4,
+                        sqft: 4800,
+                        description: "Exquisite villa in Lavington's most sought-after street. Features include a swimming pool, landscaped gardens, and premium finishes throughout.",
+                        images: [
+                            "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&h=600&fit=crop"
+                        ],
+                        features: ["Swimming Pool", "Landscaped Garden", "Modern Kitchen", "Study Room", "Walk-in Closets", "Security"],
+                        amenities: ["Golf Course Access", "Premium Security", "Backup Power", "Borehole Water", "High-speed Internet", "DSTV"],
+                        contact: {
+                            name: "Peter Kamau",
+                            phone: "+254 722 789 012",
+                            email: "peter@nairobiohomes.co.ke"
+                        },
+                        agent: "Peter Kamau",
+                        dateAdded: "2024-01-25"
+                    },
+                    {
+                        id: 6,
+                        title: "Executive 4-Bedroom House in Runda",
+                        price: 38000000,
+                        area: "Runda",
+                        type: "House",
+                        bedrooms: 4,
+                        bathrooms: 5,
+                        parking: 3,
+                        sqft: 3600,
+                        description: "Executive home in the exclusive Runda estate. Gated community with top-notch security, mature trees, and proximity to international schools.",
+                        images: [
+                            "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&h=600&fit=crop"
+                        ],
+                        features: ["Gated Community", "Garden", "Modern Kitchen", "Study", "Security", "Parking"],
+                        amenities: ["International Schools", "Golf Course", "Shopping Center", "24/7 Security", "Backup Generator", "Fiber Internet"],
+                        contact: {
+                            name: "Sarah Waweru",
+                            phone: "+254 733 890 123",
+                            email: "sarah@nairobiohomes.co.ke"
+                        },
+                        agent: "Sarah Waweru",
+                        dateAdded: "2024-01-28"
+                    },
+                    {
+                        id: 7,
+                        title: "Contemporary 3-Bedroom Maisonette in Kileleshwa",
+                        price: 22000000,
+                        area: "Kileleshwa",
+                        type: "Maisonette",
+                        bedrooms: 3,
+                        bathrooms: 4,
+                        parking: 2,
+                        sqft: 2800,
+                        description: "Beautifully designed maisonette with modern amenities and excellent finishes. Located in a quiet, secure neighborhood with easy access to the city center.",
+                        images: [
+                            "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&h=600&fit=crop",
+                            "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop"
+                        ],
+                        features: ["Modern Design", "Garden", "Security", "Parking", "En-suite Bedrooms", "Kitchen Island"],
+                        amenities: ["Shopping Centers", "Restaurants", "Schools", "Public Transport", "Security", "Parks"],
+                        contact: {
+                            name: "Michael Otieno",
+                            phone: "+254 711 234 567",
+                            email: "michael@nairobiohomes.co.ke"
+                        },
+                        agent: "Michael Otieno",
+                        dateAdded: "2024-02-01"
+                    },
+                    {
+                        id: 8,
+                        title: "Spacious 4-Bedroom Villa in Spring Valley",
+                        price: 34000000,
+                        area: "Spring Valley",
+                        type: "Villa",
+                        bedrooms: 4,
+                        bathrooms: 5,
+                        parking: 3,
+                        sqft: 3800,
+                        description: "Spacious family villa in the serene Spring Valley neighborhood, featuring a private garden, ample parking, and high-end finishes.",
+                        amenities: ["Private Garden", "Security", "Water Tank", "Balcony", "DSQ"],
+                        contact: {
+                            name: "Susan Wambui",
+                            phone: "+254 722 345 678",
+                            email: "susan@nairobiohomes.co.ke"
+                        },
+                        agent: "Susan Wambui",
+                        dateAdded: "2024-02-10"
+                    }
+                ]  // End of sampleServices array
+            };    // End of object returned by nairobiHomesApp()
+        }          // End of nairobiHomesApp function
+
+        // Initialize AlpineJS component
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('nairobiHomesApp', nairobiHomesApp);
+        });
+    </script>
+
+</body>
+</html>
